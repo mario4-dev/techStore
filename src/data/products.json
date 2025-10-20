@@ -1,0 +1,35 @@
+[
+  {
+    "id": 1,
+    "name": "MacBook Pro",
+    "price": 1200,
+    "description": "Una laptop potente para profesionales creativos.",
+    "image": "mac.png",
+    "category": "Electrónica"
+  },
+  {
+    "id": 2,
+    "name": "Ipad Air4",
+    "price": 900,
+    "description": "La taza perfecta para tu café matutino.",
+    "image": "ipad.png",
+    "category": "Hogar"
+  },
+  {
+    "id": 3,
+    "name": "Airpods Pro",
+    "price": 150,
+    "description": "Aprende React desde cero con esta guía completa.",
+    "image": "airpods.png",
+    "category": "Libros"
+  },
+  {
+    "id": 3,
+    "name": "Iphone 14",
+    "price": 599,
+    "description": "Aprende React desde cero con esta guía completa.",
+    "image": "iphone.png",
+    "category": "Libros"
+  }
+
+]
