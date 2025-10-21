@@ -8,6 +8,7 @@ import { useState } from 'react';
 import NotFoundPage from './pages/NotFoundPage';
 import CartPage from './pages/CartPage';
 import OurProductsPage from './pages/OurProductsPage';
+import AboutUsPage from './pages/AboutUsPage';
 import Swal from 'sweetalert2';
 
 function App() {
@@ -55,6 +56,7 @@ function App() {
       <MainLayout cartItemCount={cart.length}>
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/about-us" element={<AboutUsPage />} />
           <Route path="/our-products" element={<OurProductsPage />} />
           <Route path="/product/:id" element={<ProductDetailPage addToCart={addToCart} />} />
           <Route
