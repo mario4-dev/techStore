@@ -2,6 +2,8 @@ import React from 'react';
 import NewsletterSubscription from './NewsletterSubscription'; // Importa el nuevo componente
 
 const Footer = () => {
+  const year = new Date().getFullYear();
+
   return (
     <>
       <NewsletterSubscription /> {/* Agrega el componente de suscripción */}

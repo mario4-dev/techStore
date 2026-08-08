@@ -4,9 +4,9 @@ import Footer from '../commons/Footer';
 
 const MainLayout = ({ children, cartItemCount }) => {
   return (
-    <div className="min-h-screen flex flex-col bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+    <div className="flex min-h-screen flex-col bg-ink-950 text-fg">
       <Header cartItemCount={cartItemCount} />
-      <main className="flex-grow container mx-auto p-4">
+      <main id="main" className="flex-1">
         {children}
       </main>
       <Footer />

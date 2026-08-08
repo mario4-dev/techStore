@@ -1,4 +1,4 @@
-// src/components/product/ProductCard.jsx
+// src/components/products/ProductsCard.jsx
 import React from 'react';
 import { Link } from 'react-router-dom';
 
@@ -9,28 +9,62 @@ const getImageUrl = (imageName) => {
   return images[path]?.default;
 };
 
-const ProductsCard = ({ product }) => {
+const ProductsCard = ({ product, variant = 'default', className = '' }) => {
   const imageUrl = getImageUrl(product.image);
+  const isFeature = variant === 'feature';
 
   return (
     <Link
       to={`/product/${product.id}`}
-      className="block bg-white dark:bg-gray-800 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 ease-in-out transform hover:-translate-y-1 overflow-hidden"
+      className={`product-card ${className}`}
     >
-      <div className="p-4">
-        {imageUrl && (
-          <img src={imageUrl} alt={product.name} className="w-full h-48 object-cover rounded-md mb-4" />
-        )}
-        {!imageUrl && (
-          <div className="w-full h-48 bg-gray-200 dark:bg-gray-700 rounded-md mb-4 flex items-center justify-center text-gray-500 dark:text-gray-400 text-sm">
+      <div className="product-card__media">
+        {imageUrl ? (
+          <img
+            src={imageUrl}
+            alt={product.name}
+            loading="lazy"
+            className={`product-card__image w-full object-cover ${
+              isFeature ? 'aspect-[16/10]' : 'aspect-[4/3]'
+            }`}
+          />
+        ) : (
+          <div
+            className={`flex w-full items-center justify-center bg-ink-900 text-sm text-fg-faint ${
+              isFeature ? 'aspect-[16/10]' : 'aspect-[4/3]'
+            }`}
+          >
             {product.name} Image
           </div>
         )}
-        <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-1">{product.name}</h3>
-        <p className="text-purple-600 dark:text-purple-400 text-lg font-bold">${product.price}</p>
-        <button className="mt-4 w-full bg-purple-500 hover:bg-purple-600 text-white font-bold py-2 px-4 rounded-md transition duration-300 ease-in-out">
-          Ver Detalles
-        </button>
+      </div>
+
+      <div className="flex flex-1 flex-col p-5">
+        <span className="tag">{product.category}</span>
+        <h3
+          className={`mt-3 font-sans font-black leading-tight tracking-[-0.02em] text-fg ${
+            isFeature ? 'text-2xl sm:text-3xl' : 'text-lg'
+          }`}
+        >
+          {product.name}
+        </h3>
+        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-fg-faint">
+          {product.description}
+        </p>
+
+        <div className="mt-auto flex items-center justify-between pt-5">
+          <span className={`font-black text-cobalt ${isFeature ? 'text-2xl' : 'text-lg'}`}>
+            ${product.price}
+          </span>
+          <span
+            className="product-card__arrow grid h-10 w-10 place-items-center rounded-full border"
+            aria-hidden="true"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </span>
+        </div>
       </div>
     </Link>
   );
